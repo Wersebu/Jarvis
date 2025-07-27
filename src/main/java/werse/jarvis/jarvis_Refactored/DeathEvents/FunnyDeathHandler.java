@@ -48,71 +48,40 @@ public class FunnyDeathHandler {
         World playerWorld = event.getPlayer().getWorld();
         String PREFIX = aiConnect.aiGetPrefix();
 
-        if (customWorlds.contains(playerWorld)) {
-            String playersInWorld = getPlayersInWorld(playerWorld);
-            String playerName = event.getPlayer().getName();
-            String inventory = formattedInventory.getFormattedInventory(player.getInventory());
+        //ToDo add custom worlds
 
-            Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            String playerName = player.getName();
+            String worldName = player.getWorld().getName();
+            Biome biome = player.getLocation().getBlock().getBiome();
+            String heldItem = player.getInventory().getItemInMainHand().getType() != Material.AIR
+                    ? player.getInventory().getItemInMainHand().getType().toString()
+                    : "nic";
+            boolean hasBed = player.getBedSpawnLocation() != null;
 
-                String messageRaw = deathMessagesConfig.getConfigurationSection(event.getPlayer().getWorld().getName()).getString("message_value");
-                String message = messageRaw;
+            String cause = "nieznana";
+            String killer = "brak";
 
-                if (messageRaw.contains("%playername%")) {
-                    message.replaceAll("%playername%", playerName);
-                }
+            var lastDamage = player.getLastDamageCause();
+            if (lastDamage != null) {
+                cause = lastDamage.getCause().toString();
 
-                if (messageRaw.contains("%all_players_in_world%")) {
-                    message.replaceAll("%all_players_in_world%", playersInWorld);
-                }
+                if (lastDamage instanceof EntityDamageByEntityEvent entityDamage) {
+                    Entity damager = entityDamage.getDamager();
 
-                if (messageRaw.contains("%inventory%")) {
-                    message.replaceAll("inventory", inventory);
-                }
-
-
-                String threadID = thread.getUserThread("AISendFunnyDeathMessage");
-                String aiMessage = assistantSendMessage.sendMessageToAI(message, threadID, "AISendFunnyDeathMessage");
-
-                if (aiMessage != null && !aiMessage.isBlank()) {
-                    Bukkit.getScheduler().runTask(plugin, () -> {
-                        Bukkit.broadcastMessage(PREFIX + aiMessage);
-                    });
-                }
-            });
-        } else {
-            Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
-                String playerName = player.getName();
-                String worldName = player.getWorld().getName();
-                Biome biome = player.getLocation().getBlock().getBiome();
-                String heldItem = player.getInventory().getItemInMainHand().getType() != Material.AIR
-                        ? player.getInventory().getItemInMainHand().getType().toString()
-                        : "nic";
-                boolean hasBed = player.getBedSpawnLocation() != null;
-
-                String cause = "nieznana";
-                String killer = "brak";
-
-                var lastDamage = player.getLastDamageCause();
-                if (lastDamage != null) {
-                    cause = lastDamage.getCause().toString();
-
-                    if (lastDamage instanceof EntityDamageByEntityEvent entityDamage) {
-                        Entity damager = entityDamage.getDamager();
-
-                        if (damager instanceof Player p) {
-                            killer = p.getName();
-                        } else if (damager instanceof LivingEntity mob) {
-                            killer = mob.getType().toString();
-                        } else if (damager instanceof Projectile proj) {
-                            if (proj.getShooter() instanceof LivingEntity shooter) {
-                                killer = shooter.getType().toString();
-                            }
+                    if (damager instanceof Player p) {
+                        killer = p.getName();
+                    } else if (damager instanceof LivingEntity mob) {
+                        killer = mob.getType().toString();
+                    } else if (damager instanceof Projectile proj) {
+                        if (proj.getShooter() instanceof LivingEntity shooter) {
+                            killer = shooter.getType().toString();
                         }
                     }
                 }
+            }
 
-                String message = String.format("""
+            String message = String.format("""
                         Gracz %s zginął.
                         Przyczyna: %s
                         Zabójca: %s
@@ -123,19 +92,20 @@ public class FunnyDeathHandler {
 
                         Napisz śmieszny komentarz na ten temat.
                         """,
-                        playerName, cause, killer, biome.name(), worldName,
-                        heldItem, hasBed ? "tak" : "nie"
-                );
-                String threadID = thread.getUserThread("AISendFunnyDeathMessage");
-                String aiMessage = assistantSendMessage.sendMessageToAI(message, threadID, "AISendFunnyDeathMessage");
+                    playerName, cause, killer, biome.name(), worldName,
+                    heldItem, hasBed ? "tak" : "nie"
+            );
+            String threadID = thread.getUserThread("AISendFunnyDeathMessage");
+            String aiMessage = assistantSendMessage.sendMessageToAI(message, threadID, "AISendFunnyDeathMessage");
 
-                if (aiMessage != null && !aiMessage.isBlank()) {
-                    Bukkit.getScheduler().runTask(plugin, () -> {
-                        Bukkit.broadcastMessage(PREFIX + aiMessage);
-                    });
-                }
-            });
-        }
+            if (aiMessage != null && !aiMessage.isBlank()) {
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    Bukkit.broadcastMessage(PREFIX + aiMessage);
+                });
+            }
+        });
+        //TODO
+
     }
 
     private String getPlayersInWorld(World world) {
