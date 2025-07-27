@@ -1,0 +1,7 @@
+customworld:
+  Azrael_World:
+    world_name: "Azrael_World"
+    message_value: "W mrocznym świecie 'Azrael' zginął %playername%, zostawiając po sobie: %inventory%. Towarzysze: %all_players_in_world%."
+  Zabol_World:
+    world_name: "Zabol_World"
+    message_value: "Podczas Próby pokonania Bossa Zabola w Customowym Dungeonie Gracz %playername% umarł. Napisz śmieszny komunikat uwzględnij graczy którzy z nim byli. Towarzysze: %all_players_in_world% Zawartośc EQ gracza przed śmiercią: %inventory%"

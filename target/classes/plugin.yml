@@ -1,0 +1,9 @@
+name: Jarvis
+version: '1.0-SNAPSHOT'
+main: werse.jarvis.jarvis_Refactored.Jarvis_Refactored
+api-version: '1.21'
+commands:
+  jarvis:
+    description: "Włącza lub wyłącza Jarvisa dla gracza."
+    usage: "/jarvis"
+softdepend: [Vault, Essentials, PlaceholderAPI, WerseTokens, Vulcan, Essentials]
