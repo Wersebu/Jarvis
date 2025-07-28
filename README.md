@@ -32,17 +32,17 @@ AI Admin Chat:
 - [x] Command /jarvis to start talking to AI Admin Mode (Admin mode permission "jarvis.op")
 - [x] Remember AI & Admin Thread
 
+Commands:
+- jarvis <- Toggle Player or Admin AI chat
+- jarvis report <- Players can report another Player
+- jarvis removethread <player name> <- Admin Command to remove players active treats (AI will forget everythink all conversation should be use when you will change for example system message)
+
 SoftDependPlugins but highly recommended for better experience :
 - [x] Vault (Economy for the server)
 - [x] Essentials (Is player muted etc.)
 - [x] PlaceholderAPI (Reading placeholders from plugins)
 - [x] WerseTokens (Adding tokens for the server AI will know players token amount)
 - [x] Vulcan (AI will know type of player minecraft luncher only of admin chat so if admin will ask who could use cheats on server AI will get lunchers like forge etc.)
-
-Commands:
-- jarvis <- Toggle Player or Admin AI chat
-- jarvis report <- Players can report another Player
-- jarvis removethread <player name> <- Admin Command to remove players active treats (AI will forget everythink all conversation should be use when you will change for example system message)
 
 Future updates:
 - [ ] AI will have option to handle funny death messages depends on world name (Lets say you will have dungeon world and you dont need to send player biome or mobs close to player when he died)
