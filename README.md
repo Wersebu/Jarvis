@@ -64,6 +64,13 @@ It helps players, chats directly in-game, sends Discord notifications, and assis
 /jarvis report                   # Report another player
 /jarvis removethread <player>    # Admin command to reset AI conversation with a player
 ```
+
+## 🧾 Permissions
+
+```bash
+jarvis.funnydeathmessage.on      # Enable AI generate death message for player after death including biome world players inventory etc.
+jarvis.op                        # User will be able to use administator mode of AI conversation, Get info about TPS drop explained why, and will be able to use /jarvis removethread <player>
+```
 ---
 ## 🔌 Recommended Plugins (Soft Dependencies)
 ✅ Vault (Economy system)
