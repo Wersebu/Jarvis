@@ -20,20 +20,17 @@ public class AssistantAIClient {
 
     public AssistantAIClient(JavaPlugin plugin) {
         this.aiConnect = new AIConnect(plugin);
-        this.apiKey = aiConnect.aiGetAPIKey();
-        this.assistantsUrl = aiConnect.aiGetAssistantURL();
-        this.threadsUrl = aiConnect.aiGetThreadsURL();
+        this.apiKey = aiConnect.aiGetNewAPIKey();
+        this.assistantsUrl = aiConnect.openai_assistants_url_new();
+        this.threadsUrl = aiConnect.openai_threads_url_new();
         this.httpClient = HttpClient.newHttpClient();
         this.objectMapper = new ObjectMapper();
     }
 
     private String post(String url, Object body) throws Exception {
         String jsonBody = objectMapper.writeValueAsString(body);
-
         HttpRequest request = getRequestWithHeaders(url).POST(HttpRequest.BodyPublishers.ofString(jsonBody)).build();
-
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        //System.out.println("POST " + url + " status " + response.statusCode());
         return response.body();
     }
 
@@ -45,7 +42,6 @@ public class AssistantAIClient {
     public void sendMessage(String threadId, String role, String content) throws Exception {
         String url = threadsUrl + SLASH + threadId + "/messages";
         MessageDTO dto = new MessageDTO(role, content);
-
         String response = post(url, dto);
         objectMapper.readValue(response, MessageResponseDTO.class);
     }
@@ -53,20 +49,15 @@ public class AssistantAIClient {
     public RunResponseDTO runMessage(String threadId, String assistantId) throws Exception {
         String url = threadsUrl + SLASH + threadId + "/runs";
         RunRequestDTO dto = new RunRequestDTO(assistantId);
-
         String response = post(url, dto);
-
-        //System.out.println("Response body for /runs: " + response); // Debug
         return objectMapper.readValue(response, RunResponseDTO.class);
     }
 
 
     public RunResponseDTO getRunStatus(String threadId, String runId) throws Exception {
         String url = threadsUrl + SLASH + threadId + "/runs/" + runId;
-
         HttpRequest request = getRequestWithHeaders(url).GET().build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
         return objectMapper.readValue(response.body(), RunResponseDTO.class);
     }
 
@@ -81,21 +72,15 @@ public class AssistantAIClient {
 
     public MessagesListResponseDTO getMessages(String threadId) throws Exception {
         String url = threadsUrl + SLASH + threadId + "/messages";
-
         HttpRequest request = getRequestWithHeaders(url).GET().build();
-        //System.out.println("Threads link for manual verification of requests: " + url);
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
         return objectMapper.readValue(response.body(), MessagesListResponseDTO.class);
     }
 
     public AssistantResponseDTO getAssistantById(String assistantId) throws Exception {
         String url = assistantsUrl + SLASH + assistantId;
-
         HttpRequest request = getRequestWithHeaders(url).GET().build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
-        //System.out.println("GET " + url + " status " + response.statusCode());
         return objectMapper.readValue(response.body(), AssistantResponseDTO.class);
     }
 }

@@ -23,7 +23,7 @@ public class AssistantSendMessage {
     public AssistantSendMessage(JavaPlugin plugin) {
         this.plugin = plugin;
         this.assistantAIClient = new AssistantAIClient(plugin);
-        this.existingAssistantId = new AIConnect(plugin).aiGetAssistantID();
+        this.existingAssistantId = new AIConnect(plugin).openai_assistant_id_new();
         this.logingSystem = new LogingSystem(plugin);
         this.userThread = new Thread(plugin);
     }

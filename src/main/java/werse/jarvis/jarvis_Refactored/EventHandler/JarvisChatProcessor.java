@@ -57,7 +57,7 @@ public class JarvisChatProcessor {
 
         Player player = event.getPlayer();
         String userName = event.getPlayer().getName();
-        String jarvisPrefix = aiConnect.aiGetPrefix();
+        String jarvisPrefix = aiConnect.PREFIX_NEW();
 
         boolean isEnabled = JarvisChatSessionManager.isEnabled(player);
 
@@ -124,7 +124,7 @@ public class JarvisChatProcessor {
 
         Player player = event.getPlayer();
         String userName = event.getPlayer().getName();
-        String jarvisPrefix = aiConnect.aiGetPrefix();
+        String jarvisPrefix = aiConnect.PREFIX_NEW();
 
         boolean isEnabled = JarvisChatSessionManager.isEnabled(player);
 
@@ -200,7 +200,7 @@ public class JarvisChatProcessor {
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
             Player player = event.getPlayer();
             String username = player.getName();
-            String jarvisPrefix = aiConnect.aiGetPrefix();
+            String jarvisPrefix = aiConnect.PREFIX_NEW();
 
             JarvisChatSessionManager.toggle(player);
 
@@ -256,7 +256,7 @@ public class JarvisChatProcessor {
                 String threadID = thread.getUserThread(username);
 
                 String response = assistantSendMessage.sendMessageToAI(message, threadID, username);
-                Bukkit.getServer().broadcastMessage(aiConnect.aiGetPrefix() + response);
+                Bukkit.getServer().broadcastMessage(aiConnect.PREFIX_NEW() + response);
                 saveChat.saveDaylyChat("[Jarvis]",response);
             }
         });

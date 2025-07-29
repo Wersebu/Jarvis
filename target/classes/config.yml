@@ -1,49 +1,141 @@
-#Prefix który będzie używany przy każdej wiadomości wysyłanej przez plugin, obsługuje HexColor w formacie '&#XXXXXX'. Pamiętaj o pozostawieniu wolnego miejsca po nazwie aby oddzielić ją od wiadomości
-#Domyślna wartość:
-#PREFIX: "Jarvis: "
-PREFIX: "&#9508FBJ&#A407D7a&#B306B3r&#C2058Fv&#D2036Ci&#E10248s&#F00124: "
 #
-#Sekcja 'OPENAI_API_KEY' tutaj wprowadzamy swój klucz dostępny na 'https://platform.openai.com/api-keys'
-OPENAI_API_KEY: "Type here your chatGPT API key"
 #
-#Tutaj podajemy ID asystenta z platformy OpenAI (https://platform.openai.com/assistants/)
-#ID jest w formacie asst_xxXXXX0X0Xx00xXXXXxXx0Xx
-#Wchodzimy na stronę https://platform.openai.com/assistants/ i tam pod sekcją 'Name' znajduje się wymagane ID
-openai_assistant_id: "Your openAI Assistant ID"
+#             WELCOME IN JARVIS CONFIG FILE!
 #
-#Sekcje 'openai_assistants_url' oraz 'openai_threads_url' zostawiamy bez zmian. Są to adresy do których plugin musi odwołać się do asystenta w openAI. Zmieniamy je tylko gdy dokumentacja openAI będzie tego wymagać!
-openai_assistants_url: "https://api.openai.com/v1/assistants"
-openai_threads_url: "https://api.openai.com/v1/threads"
 #
-#Sekcja 'logs' służy do logowania wiadomości które AI dostaje oraz odsyła. Widoczne tylko w consoli serwera
-#Przyjmuje wartość tylko 'true' lub 'false'
-logs: true
+# In model section you are able to set MAIN model for your AI that you want to use
+# Available for now is only openAI
+model: openAI
 #
-#Sekcja 'antySpam' służy do blokowania identycznych wiadomości wysyłanych przez gracza.
-#Przyjmuje wartość tylko 'true' lub 'false'
-antySpam: "true"
 #
-#Sekcja 'discordReports' włącza lub wyłącza sekcję pluginu odpowiedzialną za zgłoszenia gracza
-#Przyjmuje wartość tylko 'true' lub 'false'
-discordReports: true
+ai_models:
+  openAI:
+#     Here you need to paste your API key you can find it in https://platform.openai.com/api-keys
+    OPENAI_API_KEY: "Type here your chatGPT API key"
 #
-#Sekcja 'discordWEBHOOK_URL' to sekcja w której ustawiamy url swojego WEBHOOK z serwera Discord do zgłaszania Reportów graczy.
-#Wymagane by 'discordReports' było na true
-discordWEBHOOK_URL: "https://discord.com/api/webhooks/1234567890/abcdef"
-#Sekcja 'discordWEBHOOK_URLMute' to sekcja w której ustawiamy url swojego WEBHOOK z serwera Discord do zgłaszania wyciszeń.
-discordWEBHOOK_URLMute: "https://discord.com/api/webhooks/1234567890/abcdef"
-#Sekcja 'discordWEBHOOK_URLBanedWorldsUpdate' to sekcja w której ustawiamy url swojego WEBHOOK z serwera Discord do aktualizacji bazy słow zabronionych.
-discordWEBHOOK_URLBanedWorldsUpdate: "https://discord.com/api/webhooks/1234567890/abcdef"
-#Sekcja 'chatgamesmath' włączamy lub wyłączamy zagadki matematyczne
-chatgamesmath: true
-blockanoyingmobsinworld: "world"
-#Sekcja 'checkclienttype' włączamy lub wyłączamy powiadomienia o type lunchera przy wejściu gracza (Widzi tylko admin i consola)
-checkclienttype: true
 #
-#           UPRAWNIENIA!
-# jarvis.funnydeathmessage.on -> Gdy gracz ma to uprawnienie po jego śmierci AI poda komunikat o jego zabawnej śmierci w nawiązaniu do otoczenia
-# jarvis.op -> Gracz z tym uprawnieniem ma dostęp do:
-# - Analizy timingsów przez AI
-# - Rozpoczyniania gier na czacie (Matematyczne/Przepisywanie kodu)
-# - Dostęp do komendy /jarvis serverversion -> Podaje aktualną wersję serwera
-# - Usuwanie wątków rozmowy graczy z AI
+#     Here you need to paste your assistant ID from https://platform.openai.com/assistants/ you can find it under section called 'Name' and it looks like 'asst_xxxxxxxx00xxxx00xxx00000'
+    openai_assistant_id: "Your openAI Assistant ID"
+#
+#
+#   Section openai_assistants_url and openai_threads_url DONT TUCH IT UNLESS YOU KNOW WHAT YOU ARE DOING!
+#   THOSE ARE WEB URLS FROM OPENAI DOCS CHANGE IT IF OPENAI DOCS WILL CHANGE
+    openai_assistants_url: "https://api.openai.com/v1/assistants"
+    openai_threads_url: "https://api.openai.com/v1/threads"
+#
+#
+#
+#
+general:
+# Prefix can use HEX colors in format '&#XXXXXX'
+# Prefix will be displayed in every possible way starting from fastgames ending in logs
+  PREFIX: "Jarvis: "
+# This is just for debugging to let you get info what plugin is sending to AI what AI receive and some logs about creating/finding/detecting plugin files
+# Only true or false
+  logs: true
+# antySpam is for blocking players to write exactly same message twice in a row
+  antySpam:
+    enabled: true
+    message_to_player: "Plis don't spam on the server!"
+# chatgame allows you to add simple math games for your chat allows you to keep your players alive
+# each type has its custom rewards (console commands where %player% is winner)
+# delay is time in seconds between each fast game
+# if both enabled after delay time ends it will randomly pick math game or fasttyping game
+  chatgame:
+    delay: 60
+    math:
+      enabled: true
+      rewards:
+        - 'give %player% diamond 1'
+        - 'give %player% iron_nuget 1'
+    fasttyping:
+      enabled: true
+      rewards:
+        - 'give %player% diamond 1'
+        - 'give %player% iron_nuget 1'
+# blockanoyingmob is future that you will probably never use, but maybe you have same issue as me
+# sometimes worldguard is not exacly working as we all expected, and we want to place MythickMobs in world that we need to denyspawn by default by WorldGuard flag and here comes this section
+# Simple future, but it will block spawning listed mobs in worlds unless its MythickMob
+  blockanoyingmob:
+    enabled: false
+    worlds:
+      - 'world'
+    moblist:
+      - 'ZOMBIE_VILLAGER'
+      - 'SKELETON'
+      - 'CREEPER'
+      - 'SPIDER'
+      - 'ENDERMAN'
+      - 'WITCH'
+      - 'DROWNED'
+      - 'STRAY'
+      - 'HUSK'
+      - 'PHANTOM'
+      - 'SLIME'
+      - 'BLAZE'
+      - 'PILLAGER'
+      - 'VINDICATOR'
+      - 'GUARDIAN'
+      - 'EVOKER'
+# This section should be enabled only if you have vulcan on your server it will give AI information from Vulcan about players currently playing luncher if its forge fabric custom or vanilla one
+  checkclienttype: true
+#
+# This section is 90% useless until you will teach your AI about it
+# If TPS of your server will drop lower than you set in 'tps_lower_then'
+# Plugin will generate command timings start or spark start profile (depends on server type spark is built in for servers working on purpur)
+# After that he will wait 3 minutes to get some data while server is laging and will post command to generate report
+# After generating raport it will send it to AI to ask for advice why its laging and how to solve the problem
+# AI respond will only show for players having permission 'jarvis.op'
+  ai_check_timings: true
+  tps_lower_then: 19
+  ai_auto_update_blacklistedwolds:
+    enabled: true
+#
+# Auto update blacklisted words works fully asynch, so it will NOT make any lags for the server
+# Firstly its sending value of your 'message_to_ai_on_check_is_message_contains_bad_words_expected_yes_no'
+# Plugin is waiting for answer if AI respond will be YES plugin will ask AI again
+# This time it will send value of 'message_to_ai_on_check_is_message_contains_bad_words_expected_badworld' and will wair for good respond for AI
+# If AI answer will be in bad format it will try asking it for max 3 times if no good format it will just ignore it
+#
+# Example:
+# PlayerX wrote message: "What kind of shit is that you just build PlayerY!?"
+# Firstly we will ask:  "Check if this message is offence if yes just write answer one world YES if not write only NO Player: PlayerX wrote "What kind of shit is that you just build PlayerY!?" "
+# AI answers YES
+# AI answer is YES, so we need to get offence world
+# Plugin is sending second message to AI "This message contains offence world we want to block it answer only one world and only the offence one it will be added to blacklisted worlds and players will not be able to use it anymore Player PlayerX wrote: "What kind of shit is that you just build PlayerY!?""
+# AI answer : "shit"
+# New BlackListedWorld "shit" is added to blacklisted words
+    message_to_ai_on_check_is_message_contains_bad_words_expected_yes_no: "Check if this message is offence if yes just write answer one world YES if not write only NO"
+
+    message_to_ai_on_check_is_message_contains_bad_words_expected_badword: "This message contains offence word we want to block it answer only one wold and only the offence one it will be added to blacklisted worlds and players will not be able to use it anymore"
+
+#
+#
+#
+#
+discord:
+# Here you can enable discordWEBhooks for reported players, added new world to blacklistedwords list, when AI decides to mute player by using bad words
+  discordReports: true
+# discordWEBHOOK_URL is webhook url where will be placed reports for players
+  discordWEBHOOK_URL: "https://discord.com/api/webhooks/1234567890/abcdef"
+# discordWEBHOOK_URLMute is webhook url where will be placed info when player get muted by AI/Plugin
+  discordWEBHOOK_URLMute: "https://discord.com/api/webhooks/1234567890/abcdef"
+# discordWEBHOOK_URLBanedWorldsUpdate is webhook url where will be placed info when blacklisted base gets updated by new world (if enabled)
+  discordWEBHOOK_URLBanedWorldsUpdate: "https://discord.com/api/webhooks/1234567890/abcdef"
+#
+#
+#
+#
+ai_chat:
+  player:
+    player_message: "&#C8FF00✪ &#FF8600%player_name%&#C8FF00 ✪ &#0EFF00:%player_message%"
+  admin:
+    admin_message: "&#FF00C4✪ &#FF8600%player_name%&#FF00C4 ✪ &#0EFF00:%player_message%"
+    loop_all_online_players_inventory: true
+    loop_all_online_players_active_effects: true
+# Here you can enable to ping jarvis on global minecraft chat
+# In ping section is when AI is Pinged
+# AI will receive all today's conversation and will try to answer last asked question
+  ai_ping:
+    enabled: true
+    ping: "@jarvis"

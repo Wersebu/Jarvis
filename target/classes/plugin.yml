@@ -1,4 +1,5 @@
 name: Jarvis
+author: xxWersebuxx
 version: '1.0-SNAPSHOT'
 main: werse.jarvis.jarvis_Refactored.Jarvis_Refactored
 api-version: '1.21'

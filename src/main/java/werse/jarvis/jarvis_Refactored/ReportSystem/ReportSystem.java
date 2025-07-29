@@ -42,7 +42,7 @@ public class ReportSystem implements Listener {
         this.plugin = plugin;
         this.aiConnect = new AIConnect(plugin);
         this.discordData = new DiscordData(plugin);
-        this.jarvisPrefix = aiConnect.aiGetPrefix();
+        this.jarvisPrefix = aiConnect.PREFIX_NEW();
         this.pathToDataFile = plugin.getDataFolder().getPath() + File.separator + pathToDataFolder + File.separator + "ReportsCounter.txt";
         initializeDataFolder();
         loadReportsFromFile();

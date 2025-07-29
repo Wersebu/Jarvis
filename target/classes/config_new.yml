@@ -88,6 +88,27 @@ general:
 # AI respond will only show for players having permission 'jarvis.op'
   ai_check_timings: true
   tps_lower_then: 19
+  ai_auto_update_blacklistedwolds:
+    enabled: true
+#
+# Auto update blacklisted words works fully asynch, so it will NOT make any lags for the server
+# Firstly its sending value of your 'message_to_ai_on_check_is_message_contains_bad_words_expected_yes_no'
+# Plugin is waiting for answer if AI respond will be YES plugin will ask AI again
+# This time it will send value of 'message_to_ai_on_check_is_message_contains_bad_words_expected_badworld' and will wair for good respond for AI
+# If AI answer will be in bad format it will try asking it for max 3 times if no good format it will just ignore it
+#
+# Example:
+# PlayerX wrote message: "What kind of shit is that you just build PlayerY!?"
+# Firstly we will ask:  "Check if this message is offence if yes just write answer one world YES if not write only NO Player: PlayerX wrote "What kind of shit is that you just build PlayerY!?" "
+# AI answers YES
+# AI answer is YES, so we need to get offence world
+# Plugin is sending second message to AI "This message contains offence world we want to block it answer only one world and only the offence one it will be added to blacklisted worlds and players will not be able to use it anymore Player PlayerX wrote: "What kind of shit is that you just build PlayerY!?""
+# AI answer : "shit"
+# New BlackListedWorld "shit" is added to blacklisted words
+    message_to_ai_on_check_is_message_contains_bad_words_expected_yes_no: "Check if this message is offence if yes just write answer one world YES if not write only NO"
+
+    message_to_ai_on_check_is_message_contains_bad_words_expected_badword: "This message contains offence word we want to block it answer only one wold and only the offence one it will be added to blacklisted worlds and players will not be able to use it anymore"
+
 #
 #
 #

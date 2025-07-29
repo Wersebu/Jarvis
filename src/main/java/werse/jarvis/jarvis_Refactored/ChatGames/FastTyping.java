@@ -36,9 +36,9 @@ public class FastTyping {
         gameRunning = true;
         winner = null;
 
-        Bukkit.broadcastMessage(aiConnect.aiGetPrefix() +  "Przepisz ten ciąg jak najszybciej: " + ChatColor.GREEN + expectedString);
+        Bukkit.broadcastMessage(aiConnect.PREFIX_NEW() +  "Przepisz ten ciąg jak najszybciej: " + ChatColor.GREEN + expectedString);
         saveChat.saveDaylyChat("[JarvisChatGames] ", "Przepisz ten ciąg jak najszybciej: " + expectedString);
-        Bukkit.broadcastMessage(aiConnect.aiGetPrefix() + "Masz 10 sekund...");
+        Bukkit.broadcastMessage(aiConnect.PREFIX_NEW() + "Masz 10 sekund...");
         saveChat.saveDaylyChat("[JarvisChatGames]: ", "Masz 10 sekund...");
 
         new BukkitRunnable() {
@@ -47,7 +47,7 @@ public class FastTyping {
                 if (gameRunning) {
                     gameRunning = false;
                     if (winner == null) {
-                        Bukkit.broadcastMessage(aiConnect.aiGetPrefix() + "Nikt nie przepisał ciągu poprawnie na czas.");
+                        Bukkit.broadcastMessage(aiConnect.PREFIX_NEW() + "Nikt nie przepisał ciągu poprawnie na czas.");
                         saveChat.saveDaylyChat("[JarvisChatGames]: ", "Nikt nie przepisał ciągu poprawnie na czas.");
                     }
                 }
@@ -61,7 +61,7 @@ public class FastTyping {
         if (input.equals(expectedString)) {
             gameRunning = false;
             winner = player.getUniqueId();
-            Bukkit.broadcastMessage(aiConnect.aiGetPrefix() + player.getName() + " zwycięża!");
+            Bukkit.broadcastMessage(aiConnect.PREFIX_NEW() + player.getName() + " zwycięża!");
             saveChat.saveDaylyChat("[JarvisChatGames]: ", player.getName() + " zwycięża");
         }
     }

@@ -21,7 +21,7 @@ public class CheckTimings implements Listener {
     public CheckTimings(JavaPlugin plugin) {
         this.plugin = plugin;
         this.aiConnect = new AIConnect(plugin);
-        this.PREFIX = aiConnect.aiGetPrefix();
+        this.PREFIX = aiConnect.PREFIX_NEW();
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
     public void monitorTPSAndAnalyze() {

@@ -29,8 +29,8 @@ public class MathGames {
         result = a + b;
         gameRunning = true;
 
-        Bukkit.broadcastMessage(aiConnect.aiGetPrefix() + "Policz ile to: " + a + " + " + b);
-        Bukkit.broadcastMessage(aiConnect.aiGetPrefix() + "Masz 20 sekund...");
+        Bukkit.broadcastMessage(aiConnect.PREFIX_NEW() + "Policz ile to: " + a + " + " + b);
+        Bukkit.broadcastMessage(aiConnect.PREFIX_NEW() + "Masz 20 sekund...");
         saveChat.saveDaylyChat("[JarvisChatGames]: ", "Policz ile to: " + a + " + " + b);
         saveChat.saveDaylyChat("[JarvisChatGames]: ", "Masz 20 sekund...");
 
@@ -39,7 +39,7 @@ public class MathGames {
             public void run() {
                 if (gameRunning) {
                     gameRunning = false;
-                    Bukkit.broadcastMessage(aiConnect.aiGetPrefix() + "Nikt nie udzielił poprawnej odpowiedzi.");
+                    Bukkit.broadcastMessage(aiConnect.PREFIX_NEW() + "Nikt nie udzielił poprawnej odpowiedzi.");
                     saveChat.saveDaylyChat("[JarvisChatGames]: ", "Nikt nie udzielił poprawnej odpowiedzi.");
                     Bukkit.getLogger().info("Oczwekiwana odpowiedź to: " + (a + b));
                 }
@@ -54,7 +54,7 @@ public class MathGames {
             int answer = Integer.parseInt(message);
             if (answer == result) {
                 gameRunning = false;
-                Bukkit.broadcastMessage(aiConnect.aiGetPrefix() + player.getName() + " zwycięża!");
+                Bukkit.broadcastMessage(aiConnect.PREFIX_NEW() + player.getName() + " zwycięża!");
                 saveChat.saveDaylyChat("[JarvisChatGames]: ", player.getName() + " zwycięża!");
             }
         } catch (NumberFormatException ignored) {

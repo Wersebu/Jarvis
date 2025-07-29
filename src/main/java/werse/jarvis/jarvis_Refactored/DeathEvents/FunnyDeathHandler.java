@@ -46,7 +46,7 @@ public class FunnyDeathHandler {
 
         Player player = event.getEntity();
         World playerWorld = event.getPlayer().getWorld();
-        String PREFIX = aiConnect.aiGetPrefix();
+        String PREFIX = aiConnect.PREFIX_NEW();
 
         //ToDo add custom worlds
 

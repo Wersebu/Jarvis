@@ -31,7 +31,7 @@ public class CommandsHandler implements CommandExecutor, TabCompleter {
 
     public CommandsHandler(JavaPlugin plugin) {
         this.reloadCommand = new ReloadCommand(plugin);
-        this.jarvisPrefix = new AIConnect(plugin).aiGetPrefix();
+        this.jarvisPrefix = new AIConnect(plugin).PREFIX_NEW();
         this.reportSystem = new ReportSystem(plugin);
         this.mathGames = new MathGames(plugin);
         this.fastTyping = new FastTyping(plugin);

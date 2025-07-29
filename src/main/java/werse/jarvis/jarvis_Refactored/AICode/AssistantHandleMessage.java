@@ -19,7 +19,7 @@ public class AssistantHandleMessage {
     public AssistantHandleMessage(JavaPlugin plugin) {
         this.plugin= plugin;
         this.saveChat = new SaveChat(plugin);
-        this.coloredPrefix = new AIConnect(plugin).aiGetPrefix();
+        this.coloredPrefix = new AIConnect(plugin).PREFIX_NEW();
         this.checkIfMessageIsOffensive = new AICheckIfMessageIsOffensive(plugin);
         this.discordData = new DiscordData(plugin);
         this.checkIsPlayerMuted = new CheckIsPlayerMuted(plugin);

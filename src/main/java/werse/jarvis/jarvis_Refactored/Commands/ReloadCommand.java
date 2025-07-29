@@ -12,7 +12,7 @@ public class ReloadCommand {
 
     public ReloadCommand(JavaPlugin plugin) {
         this.plugin = plugin;
-        this.jarvisPrefix = new AIConnect(plugin).aiGetPrefix();
+        this.jarvisPrefix = new AIConnect(plugin).PREFIX_NEW();
     }
 
     public void reloadCommand(CommandSender sender) {
