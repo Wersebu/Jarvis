@@ -3,8 +3,8 @@
 #             WELCOME IN JARVIS CONFIG FILE!
 #
 #
-# In model section you are able to set MAIN model for your AI that you whant to use
-# Avalible for now is only openAI
+# In model section you are able to set MAIN model for your AI that you want to use
+# Available for now is only openAI
 model: openAI
 #
 #
@@ -33,7 +33,7 @@ general:
 # This is just for debugging to let you get info what plugin is sending to AI what AI receive and some logs about creating/finding/detecting plugin files
 # Only true or false
   logs: true
-# antySpam is for blocking players to write exacly same message twice in a row
+# antySpam is for blocking players to write exactly same message twice in a row
   antySpam:
     enabled: true
     message_to_player: "Plis don't spam on the server!"
@@ -53,8 +53,8 @@ general:
       rewards:
         - 'give %player% diamond 1'
         - 'give %player% iron_nuget 1'
-# blockanoyingmob is future that you will probably never use but mayby you have same issue as me
-# sometimes worldguard is not exacly working as we all expected and we whant to place MythickMobs in world that we need to denyspawn by deafult by WorldGuard flag and here comes this section
+# blockanoyingmob is future that you will probably never use, but maybe you have same issue as me
+# sometimes worldguard is not exacly working as we all expected, and we want to place MythickMobs in world that we need to denyspawn by default by WorldGuard flag and here comes this section
 # Simple future, but it will block spawning listed mobs in worlds unless its MythickMob
   blockanoyingmob:
     enabled: false
@@ -80,10 +80,10 @@ general:
 # This section should be enabled only if you have vulcan on your server it will give AI information from Vulcan about players currently playing luncher if its forge fabric custom or vanilla one
   checkclienttype: true
 #
-# This section is 90% usless untill you will teach your AI about it
+# This section is 90% useless until you will teach your AI about it
 # If TPS of your server will drop lower than you set in 'tps_lower_then'
-# Plugin will generate command timings start or spark start profile (depends on server type spark is builded in for servers working on purpur)
-# After that he will wait 3 minutes to get some data while server is laging and will post command to generate raport
+# Plugin will generate command timings start or spark start profile (depends on server type spark is built in for servers working on purpur)
+# After that he will wait 3 minutes to get some data while server is laging and will post command to generate report
 # After generating raport it will send it to AI to ask for advice why its laging and how to solve the problem
 # AI respond will only show for players having permission 'jarvis.op'
   ai_check_timings: true
