@@ -20,6 +20,12 @@ public class AIConnect {
     private final Boolean logs_new;
     private final Boolean antySpam_new;
     private final String message_to_player_antyspam;
+    private final String player_message_AI_Talk;
+    private final String admin_message_AI_Talk;
+    private final Boolean loop_all_online_players_inventory;
+    private final Boolean loop_all_online_players_active_effects;
+    private final Boolean ai_ping_enabled;
+    private final String ai_ping;
 
     public AIConnect(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -37,6 +43,12 @@ public class AIConnect {
         this.logs_new = plugin.getConfig().getBoolean("general.logs");
         this.antySpam_new = plugin.getConfig().getBoolean("general.antySpam.enabled");
         this.message_to_player_antyspam = plugin.getConfig().getString("general.antySpam.message_to_player");
+        this.player_message_AI_Talk = plugin.getConfig().getString("ai_chat.player.player_message");
+        this.admin_message_AI_Talk = plugin.getConfig().getString("ai_chat.admin.admin_message");
+        this.loop_all_online_players_inventory = plugin.getConfig().getBoolean("ai_chat.admin.loop_all_online_players_inventory");
+        this.loop_all_online_players_active_effects = plugin.getConfig().getBoolean("ai_chat.admin.loop_all_online_players_active_effects");
+        this.ai_ping_enabled = plugin.getConfig().getBoolean("ai_chat.ai_ping.enabled");
+        this.ai_ping = plugin.getConfig().getString("ai_chat.ai_ping.ping");
     }
 
 
@@ -94,5 +106,29 @@ public class AIConnect {
 
     public String message_to_player_antyspam() {
         return message_to_player_antyspam;
+    }
+
+    public String player_message_AI_Talk() {
+        return ColorChat.applyColors(player_message_AI_Talk);
+    }
+
+    public String admin_message_AI_Talk() {
+        return admin_message_AI_Talk;
+    }
+
+    public Boolean loop_all_online_players_inventory() {
+        return loop_all_online_players_inventory;
+    }
+
+    public Boolean loop_all_online_players_active_effects() {
+        return loop_all_online_players_active_effects;
+    }
+
+    public Boolean ai_ping_enabled() {
+        return ai_ping_enabled;
+    }
+
+    public String ai_ping() {
+        return ai_ping;
     }
 }

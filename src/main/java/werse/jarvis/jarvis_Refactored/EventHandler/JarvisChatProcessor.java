@@ -39,6 +39,7 @@ public class JarvisChatProcessor {
     private final Toast toast;
     private final LogingSystem logingSystem;
     private final int DEAFULT_GOODNES_POINTS = 1000;
+    private final Boolean ai_ping_enabled;
 
     public JarvisChatProcessor(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -51,6 +52,8 @@ public class JarvisChatProcessor {
         this.goodnesPoints = new GoodnesPoints(plugin);
         this.toast = new Toast();
         this.logingSystem = new LogingSystem(plugin);
+        this.ai_ping_enabled = aiConnect.ai_ping_enabled();
+
     }
 
     public void handleAdminChat(PlayerChatEvent event) {
@@ -62,10 +65,12 @@ public class JarvisChatProcessor {
         boolean isEnabled = JarvisChatSessionManager.isEnabled(player);
 
         if (isEnabled) {
+
             String infoOfOnlinePlayers = formattedInventory.getAllOnlinePlayers() + "Aktualna Data i godzina: " + LocalDateTime.now().toString();
             Bukkit.getLogger().info("Informacje przesłane do AI jako admin: " + infoOfOnlinePlayers);
             String userMessage = event.getMessage();
-            String userColorMessage = ColorChat.applyColors("&#FF00C4" + "✪ &#FF8600" + userName + "&#FF00C4 ✪ " + "&#0EFF00" + event.getMessage());
+            String userColorMessageNew = ColorChat.applyColors(aiConnect.admin_message_AI_Talk().replace("%player_name%", userName).replace("%player_message%", userMessage));
+//            String userColorMessage = ColorChat.applyColors("&#FF00C4" + "✪ &#FF8600" + userName + "&#FF00C4 ✪ " + "&#0EFF00" + event.getMessage());
 
             saveChat.savePlayersAndAIChat(userName, userMessage, false);
 
@@ -95,7 +100,7 @@ public class JarvisChatProcessor {
                 }
 
 
-                event.getPlayer().sendMessage(userColorMessage);
+                event.getPlayer().sendMessage(userColorMessageNew);
 
                 String message = "Przesyłam aktualne informacje o graczach online abyś mógł lepiej odpowiadać na pytania administracji: "
                         + "Lista zawiera Graczy online na serwerze "
@@ -126,11 +131,14 @@ public class JarvisChatProcessor {
         String userName = event.getPlayer().getName();
         String jarvisPrefix = aiConnect.PREFIX_NEW();
 
+        String playerMessage = event.getMessage();
+
         boolean isEnabled = JarvisChatSessionManager.isEnabled(player);
 
         if (isEnabled) {
             String userMessage = event.getMessage();
-            String userColorMessage = ColorChat.applyColors("&#C8FF00" + "✪ &#FF8600" + userName + "&#C8FF00 ✪ " + "&#0EFF00" + event.getMessage());
+            String userColorMessageNew = ColorChat.applyColors(aiConnect.player_message_AI_Talk().replace("%player_name%", userName).replace("%player_message%", playerMessage));
+//            String userColorMessage = ColorChat.applyColors("&#C8FF00" + "✪ &#FF8600" + userName + "&#C8FF00 ✪ " + "&#0EFF00" + event.getMessage());
             saveChat.savePlayersAndAIChat(userName, userMessage, false);
             String valutBalance = placeholderGet.parsePlaceholders(event.getPlayer(), "%vault_eco_balance_formatted%");
             String tokenAmout = placeholderGet.parsePlaceholders(event.getPlayer(), "%wersetokens_amount%");
@@ -163,7 +171,7 @@ public class JarvisChatProcessor {
                     questDesc = questDescBuilder.toString().trim();
                 }
 
-                event.getPlayer().sendMessage(userColorMessage);
+                event.getPlayer().sendMessage(userColorMessageNew);
                 String dateAndTime = LocalDateTime.now().toString();
                 int playerLevel = event.getPlayer().getLevel();
                 String playerInventory = formattedInventory.getFormattedInventory(event.getPlayer().getInventory());
@@ -217,48 +225,54 @@ public class JarvisChatProcessor {
 
     public void pingJarvis(PlayerChatEvent event) {
 
-        saveChat.saveDaylyChat(event.getPlayer().getName(),event.getMessage());
-        toast.createNewToast(event.getPlayer(), Material.NETHER_STAR,0, "Wiadomość wysłana do AI");
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+        if (ai_ping_enabled) {
+            saveChat.saveDaylyChat(event.getPlayer().getName(),event.getMessage());
+            toast.createNewToast(event.getPlayer(), Material.NETHER_STAR,0, "Wiadomość wysłana do AI");
+            Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
 
-            logingSystem.logToConsole("[Info]", "Znaleziono słowo: @Jarvis)");
+                logingSystem.logToConsole("[Info]", "Znaleziono słowo: @Jarvis)");
 
-            String pathToDataFile = SaveChat.getPathToDataFile();
-            logingSystem.logToConsole("[Info]", "Pobrano lokalizacje logów rozmów: " + pathToDataFile);
+                String pathToDataFile = SaveChat.getPathToDataFile();
+                logingSystem.logToConsole("[Info]", "Pobrano lokalizacje logów rozmów: " + pathToDataFile);
 
-            if (pathToDataFile != null) {
-                File logFile = new File(plugin.getDataFolder() + "/" + pathToDataFile);
-                List<String> logsLines = new ArrayList<>();
+                if (pathToDataFile != null) {
+                    File logFile = new File(plugin.getDataFolder() + "/" + pathToDataFile);
+                    List<String> logsLines = new ArrayList<>();
 
-                if (!logFile.exists()) {
-                    // Jeśli plik nie istnieje, dodaj wiadomość zastępczą
-                    logsLines.add("Dziś na czacie nikt o niczym nie rozmawiał.");
-                    logingSystem.logToConsole("[Info]", "Plik logów nie istnieje: " + pathToDataFile);
-                } else {
-                    try (BufferedReader reader = new BufferedReader(new FileReader(logFile))) {
-                        String line;
-                        while ((line = reader.readLine()) != null) {
-                            logsLines.add(line.trim() + "\n");
-                            logingSystem.logToConsole("[Info]", "Dodaję kolejną linijkę do bazy rozmowy dla AI: " + line.trim());
+                    if (!logFile.exists()) {
+                        // Jeśli plik nie istnieje, dodaj wiadomość zastępczą
+                        logsLines.add("Dziś na czacie nikt o niczym nie rozmawiał.");
+                        logingSystem.logToConsole("[Info]", "Plik logów nie istnieje: " + pathToDataFile);
+                    } else {
+                        try (BufferedReader reader = new BufferedReader(new FileReader(logFile))) {
+                            String line;
+                            while ((line = reader.readLine()) != null) {
+                                logsLines.add(line.trim() + "\n");
+                                logingSystem.logToConsole("[Info]", "Dodaję kolejną linijkę do bazy rozmowy dla AI: " + line.trim());
+                            }
+                        } catch (IOException e) {
+                            Bukkit.getLogger().severe("Błąd podczas odczytu logów czatu: " + e.getMessage());
+                            e.printStackTrace();
+                            logsLines.clear();
+                            logsLines.add("Nie udało się odczytać historii rozmowy z pliku.");
                         }
-                    } catch (IOException e) {
-                        Bukkit.getLogger().severe("Błąd podczas odczytu logów czatu: " + e.getMessage());
-                        e.printStackTrace();
-                        logsLines.clear();
-                        logsLines.add("Nie udało się odczytać historii rozmowy z pliku.");
                     }
+
+                    logingSystem.logToConsole("[Info]", "Oto historia rozmowy:\n" + logsLines);
+
+                    String message = "Oto historia dzisiejszej rozmowy czatu. Na jej podstawie odpowiedz tylko na ostatnie pytanie gracza:\n" + logsLines;
+                    String username = "AIPingedOnChat";
+                    String threadID = thread.getUserThread(username);
+
+                    String response = assistantSendMessage.sendMessageToAI(message, threadID, username);
+                    Bukkit.getServer().broadcastMessage(aiConnect.PREFIX_NEW() + response);
+                    saveChat.saveDaylyChat("[Jarvis]",response);
                 }
+            });
+        } else {
+            logingSystem.logToConsole("[Info]", "You just tried to ping AI but its not enabled in config.yml if you want to use this future set -> ai_ping enabled = true");
+        }
 
-                logingSystem.logToConsole("[Info]", "Oto historia rozmowy:\n" + logsLines);
 
-                String message = "Oto historia dzisiejszej rozmowy czatu. Na jej podstawie odpowiedz tylko na ostatnie pytanie gracza:\n" + logsLines;
-                String username = "AIPingedOnChat";
-                String threadID = thread.getUserThread(username);
-
-                String response = assistantSendMessage.sendMessageToAI(message, threadID, username);
-                Bukkit.getServer().broadcastMessage(aiConnect.PREFIX_NEW() + response);
-                saveChat.saveDaylyChat("[Jarvis]",response);
-            }
-        });
     }
 }

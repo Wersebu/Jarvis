@@ -6,6 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
+import werse.jarvis.jarvis_Refactored.AICode.AIConnect;
 import werse.jarvis.jarvis_Refactored.PlaceholderAPI.PlaceholderGet;
 
 import java.util.HashMap;
@@ -15,9 +16,15 @@ import java.util.stream.Collectors;
 public class FormattedInventory {
 
     private final PlaceholderGet placeholderGet;
+    private final AIConnect aiConnect;
+    private final Boolean loop_all_online_players_inventory;
+    private final Boolean loop_all_online_players_active_effects;
 
     public FormattedInventory(JavaPlugin plugin) {
         this.placeholderGet = new PlaceholderGet();
+        this.aiConnect = new AIConnect(plugin);
+        this.loop_all_online_players_inventory = aiConnect.loop_all_online_players_inventory();
+        this.loop_all_online_players_active_effects = aiConnect.loop_all_online_players_active_effects();
     }
 
 
@@ -68,11 +75,11 @@ public class FormattedInventory {
         HashMap<String, String> onlinePlayers = new HashMap<>();
 
         for (Player player : Bukkit.getOnlinePlayers()) {
-            String vaultBalance = "Brak pluginu Valut";
-            String isPlayerMuted = "Brak Pluginu Essentials";
-            String tokenAmout = "Brak pluginu WerseTokens";
-            String clientType = "Brak pluginu Vulcan";
-            String timeRemandinguMute = "Brak Pluginu Essentials";
+            String vaultBalance = "Missing plugin Valut";
+            String isPlayerMuted = "Missing plugin Essentials";
+            String tokenAmout = "Missing plugin WerseTokens";
+            String clientType = "Missing plugin Vulcan";
+            String timeRemandinguMute = "Missing plugin Essentials";
             String valuesOfEffects = player.getActivePotionEffects().toString();
             String firstJoinDate = placeholderGet.parsePlaceholders(player, "%player_first_join_date%");
 
@@ -89,7 +96,7 @@ public class FormattedInventory {
                 if (isPlayerMuted.equals("yes")) {
                     timeRemandinguMute = placeholderGet.parsePlaceholders(player, "%essentials_muted_time_remaining%");
                 } else {
-                    timeRemandinguMute = "Gracz nie wyciszony";
+                    timeRemandinguMute = "Player is muted";
                 }
             }
 
@@ -101,8 +108,24 @@ public class FormattedInventory {
             String isPlayerOP = placeholderGet.parsePlaceholders(player, "%player_is_op%");
             String playerPing = String.valueOf(player.getPing());
 
+
+            String inventory = " ";
+            if (loop_all_online_players_inventory){
+                inventory = getFormattedInventory(player.getInventory());
+            } else {
+                inventory = "User needs to enable loop_all_online_players_inventory in config.yml to give AI list of users inventories";
+            }
+
+            String activeEffects = " ";
+            if (loop_all_online_players_inventory){
+                activeEffects = valuesOfEffects;
+            } else {
+                activeEffects = "User needs to enable loop_all_online_players_active_effects in config.yml to give AI list of active effects per player";
+            }
+
+
             onlinePlayers.put(player.getName(), "Poziom: " + player.getLevel()
-                    + " Inventory: " + getFormattedInventory(player.getInventory())
+                    + " Inventory: " + inventory
                     + " Data pierwszego połączenia: " + firstJoinDate
                     + " Świat w jakim gracz się znajduje:" + player.getWorld()
                     + " Kordynaty lokalizacji gracza: X=" + player.getLocation().getBlockX()
@@ -113,7 +136,7 @@ public class FormattedInventory {
                     + " Czy gracz jest wyciszony: " + isPlayerMuted
                     + " Jeśli wyciszony to ile czasu pozostało do odciszenia: " + timeRemandinguMute
                     + " Czy gracz jest OPem (adminem): " + isPlayerOP
-                    + " Aktualne aktywne efekty gracza: " + valuesOfEffects
+                    + " Aktualne aktywne efekty gracza: " + activeEffects
                     + " Ping Gracza: " + playerPing
                     + " Rodzaj klienta minecraft: " + clientType);
 

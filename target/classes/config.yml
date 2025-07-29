@@ -11,17 +11,17 @@ model: openAI
 ai_models:
   openAI:
 #     Here you need to paste your API key you can find it in https://platform.openai.com/api-keys
-    OPENAI_API_KEY: "Type here your chatGPT API key"
+    OPENAI_API_KEY: "Type here your chatGPT API key" #DONE
 #
 #
 #     Here you need to paste your assistant ID from https://platform.openai.com/assistants/ you can find it under section called 'Name' and it looks like 'asst_xxxxxxxx00xxxx00xxx00000'
-    openai_assistant_id: "Your openAI Assistant ID"
+    openai_assistant_id: "Your openAI Assistant ID" #DONE
 #
 #
 #   Section openai_assistants_url and openai_threads_url DONT TUCH IT UNLESS YOU KNOW WHAT YOU ARE DOING!
 #   THOSE ARE WEB URLS FROM OPENAI DOCS CHANGE IT IF OPENAI DOCS WILL CHANGE
-    openai_assistants_url: "https://api.openai.com/v1/assistants"
-    openai_threads_url: "https://api.openai.com/v1/threads"
+    openai_assistants_url: "https://api.openai.com/v1/assistants" #DONE
+    openai_threads_url: "https://api.openai.com/v1/threads" #DONE
 #
 #
 #
@@ -29,10 +29,10 @@ ai_models:
 general:
 # Prefix can use HEX colors in format '&#XXXXXX'
 # Prefix will be displayed in every possible way starting from fastgames ending in logs
-  PREFIX: "Jarvis: "
+  PREFIX: "Jarvis: " #DONE
 # This is just for debugging to let you get info what plugin is sending to AI what AI receive and some logs about creating/finding/detecting plugin files
 # Only true or false
-  logs: true
+  logs: true #DONE
 # antySpam is for blocking players to write exactly same message twice in a row
   antySpam:
     enabled: true
@@ -128,11 +128,11 @@ discord:
 #
 ai_chat:
   player:
-    player_message: "&#C8FF00✪ &#FF8600%player_name%&#C8FF00 ✪ &#0EFF00:%player_message%"
+    player_message: "&#C8FF00✪ &#FF8600%player_name%&#C8FF00 ✪ &#0EFF00:%player_message%" #DONE
   admin:
-    admin_message: "&#FF00C4✪ &#FF8600%player_name%&#FF00C4 ✪ &#0EFF00:%player_message%"
-    loop_all_online_players_inventory: true
-    loop_all_online_players_active_effects: true
+    admin_message: "&#FF00C4✪ &#FF8600%player_name%&#FF00C4 ✪ &#0EFF00:%player_message%" #DONE
+    loop_all_online_players_inventory: true #DONE
+    loop_all_online_players_active_effects: true #DONE
 # Here you can enable to ping jarvis on global minecraft chat
 # In ping section is when AI is Pinged
 # AI will receive all today's conversation and will try to answer last asked question
