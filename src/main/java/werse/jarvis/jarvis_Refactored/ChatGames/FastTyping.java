@@ -10,6 +10,7 @@ import werse.jarvis.jarvis_Refactored.FoldersData.SaveChat;
 import werse.jarvis.jarvis_Refactored.Jarvis_Refactored;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
@@ -22,11 +23,15 @@ public class FastTyping {
     private final AIConnect aiConnect;
     private final JavaPlugin plugin;
     private final SaveChat saveChat;
+    private final List<String> rewards;
+    private static FastTyping instance;
 
     public FastTyping(JavaPlugin plugin) {
         this.plugin = plugin;
         this.aiConnect = new AIConnect(plugin);
         this.saveChat = new SaveChat(plugin);
+        this.rewards = plugin.getConfig().getStringList("general.chatgame.fasttyping.rewards");
+        instance = this;
     }
 
     public void startChallenge() {
@@ -61,6 +66,9 @@ public class FastTyping {
         if (input.equals(expectedString)) {
             gameRunning = false;
             winner = player.getUniqueId();
+            for (String s : rewards) {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), s.replace("%player%", player.getName()));
+            }
             Bukkit.broadcastMessage(aiConnect.PREFIX_NEW() + player.getName() + " zwycięża!");
             saveChat.saveDaylyChat("[JarvisChatGames]: ", player.getName() + " zwycięża");
         }
@@ -73,5 +81,9 @@ public class FastTyping {
             sb.append(characters.charAt(random.nextInt(characters.length())));
         }
         return sb.toString();
+    }
+
+    public static FastTyping getInstance() {
+        return instance;
     }
 }

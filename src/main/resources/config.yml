@@ -5,13 +5,13 @@
 #
 # In model section you are able to set MAIN model for your AI that you want to use
 # Available for now is only openAI
-model: openAI
+model: "openAI"
 #
 #
 ai_models:
   openAI:
 #     Here you need to paste your API key you can find it in https://platform.openai.com/api-keys
-    OPENAI_API_KEY: "Type here your chatGPT API key" #DONE
+    OPENAI_API_KEY: "Type here your openAI API key" #DONE
 #
 #
 #     Here you need to paste your assistant ID from https://platform.openai.com/assistants/ you can find it under section called 'Name' and it looks like 'asst_xxxxxxxx00xxxx00xxx00000'
@@ -30,6 +30,9 @@ general:
 # Prefix can use HEX colors in format '&#XXXXXX'
 # Prefix will be displayed in every possible way starting from fastgames ending in logs
   PREFIX: "Jarvis: " #DONE
+  TAB_FakePlayer:
+    enabled: true
+    tab_name: "[AI] Jarvis"
 # This is just for debugging to let you get info what plugin is sending to AI what AI receive and some logs about creating/finding/detecting plugin files
 # Only true or false
   logs: true #DONE
@@ -55,13 +58,13 @@ general:
         - 'give %player% iron_nuget 1'
 # blockanoyingmob is future that you will probably never use, but maybe you have same issue as me
 # sometimes worldguard is not exacly working as we all expected, and we want to place MythickMobs in world that we need to denyspawn by default by WorldGuard flag and here comes this section
-# Simple future, but it will block spawning listed mobs in worlds unless its MythickMob
+# Simple future, but it will block spawning listed mobs in worlds unless its MythickMob OR spawned it by command or spawner etc. all deafult spawns by minecraft will be blocked (only in listed worlds and blocked only listed mobs)
 # To moblist you can add every mob from this list https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/EntityType.html
-  blockanoyingmob:
-    enabled: false
-    worlds:
+  blockanoyingmob: #DONE
+    enabled: false #DONE
+    worlds: #DONE
       - 'world'
-    moblist:
+    moblist: #DONE
       - 'ZOMBIE_VILLAGER'
       - 'SKELETON'
       - 'CREEPER'
@@ -79,18 +82,23 @@ general:
       - 'GUARDIAN'
       - 'EVOKER'
 # This section should be enabled only if you have vulcan on your server it will give AI information from Vulcan about players currently playing luncher if its forge fabric custom or vanilla one
-  checkclienttype: true
+  checkclienttype: false
 #
 # This section is 90% useless until you will teach your AI about it
 # If TPS of your server will drop lower than you set in 'tps_lower_then'
-# Plugin will generate command timings start or spark start profile (depends on server type spark is built in for servers working on purpur)
+# Plugin will generate command timings start or spark start profile (depends on type avalible input "spark" or "timings")
 # After that he will wait 3 minutes to get some data while server is laging and will post command to generate report
 # After generating raport it will send it to AI to ask for advice why its laging and how to solve the problem
 # AI respond will only show for players having permission 'jarvis.op'
-  ai_check_timings: true
-  tps_lower_then: 19
+#
+  ai_check_timings:
+    enabled: false
+    type: "timings"
+    tps_lower_then: 19.5
   ai_auto_update_blacklistedwolds:
     enabled: true
+    message_to_ai_on_check_is_message_contains_bad_words_expected_yes_no: "Check if this message is offence if yes just write answer one world YES if not write only NO"
+    message_to_ai_on_check_is_message_contains_bad_words_expected_badword: "This message contains offence word we want to block it answer only one wold and only the offence one it will be added to blacklisted worlds and players will not be able to use it anymore"
 #
 # Auto update blacklisted words works fully asynch, so it will NOT make any lags for the server
 # Firstly its sending value of your 'message_to_ai_on_check_is_message_contains_bad_words_expected_yes_no'
@@ -106,28 +114,25 @@ general:
 # Plugin is sending second message to AI "This message contains offence world we want to block it answer only one world and only the offence one it will be added to blacklisted worlds and players will not be able to use it anymore Player PlayerX wrote: "What kind of shit is that you just build PlayerY!?""
 # AI answer : "shit"
 # New BlackListedWorld "shit" is added to blacklisted words
-    message_to_ai_on_check_is_message_contains_bad_words_expected_yes_no: "Check if this message is offence if yes just write answer one world YES if not write only NO"
-
-    message_to_ai_on_check_is_message_contains_bad_words_expected_badword: "This message contains offence word we want to block it answer only one wold and only the offence one it will be added to blacklisted worlds and players will not be able to use it anymore"
-
 #
 #
 #
 #
-discord:
+#
 # Here you can enable discordWEBhooks for reported players, added new world to blacklistedwords list, when AI decides to mute player by using bad words
-  discordReports: true
 # discordWEBHOOK_URL is webhook url where will be placed reports for players
-  discordWEBHOOK_URL: "https://discord.com/api/webhooks/1234567890/abcdef"
 # discordWEBHOOK_URLMute is webhook url where will be placed info when player get muted by AI/Plugin
-  discordWEBHOOK_URLMute: "https://discord.com/api/webhooks/1234567890/abcdef"
 # discordWEBHOOK_URLBanedWorldsUpdate is webhook url where will be placed info when blacklisted base gets updated by new world (if enabled)
+discord:
+  discordReports: true
+  discordWEBHOOK_URL: "https://discord.com/api/webhooks/1234567890/abcdef"
+  discordWEBHOOK_URLMute: "https://discord.com/api/webhooks/1234567890/abcdef"
   discordWEBHOOK_URLBanedWorldsUpdate: "https://discord.com/api/webhooks/1234567890/abcdef"
 #
 #
 #
 #
-ai_chat:
+ai_chat: #DONE
   player:
     player_message: "&#C8FF00✪ &#FF8600%player_name%&#C8FF00 ✪ &#0EFF00: %player_message%" #DONE
   admin:

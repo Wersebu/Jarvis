@@ -28,13 +28,13 @@ F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\D
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\Decorations\ServerStartAIWelcome.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\Discord\DiscordData.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\Discord\DiscordSendEmbeld.java
-F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\EventHandler\Enum\AggressiveMob.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\EventHandler\JarvisChatProcessor.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\EventHandler\MobSpawnHandler.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\EventHandler\PlayerChatHandler.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\EventHandler\PlayerDeathHandler.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\EventHandler\PlayerJoinHandler.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\EventHandler\PlayerQuitHandler.java
+F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\FakePlayer\FakePlayerManager.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\FoldersData\SaveChat.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\GoodnesRanking\GoodnesPoints.java
 F:\Pulpit\Fryta\Jarvis_Refactored\src\main\java\werse\jarvis\jarvis_Refactored\Jarvis_Refactored.java

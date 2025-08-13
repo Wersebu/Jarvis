@@ -17,24 +17,34 @@ public class CheckTimings implements Listener {
     private final JavaPlugin plugin;
     private final AIConnect aiConnect;
     private final String PREFIX;
+    private boolean isEnabled;
+    private String Type;
+    private double TPS_CONFIG;
 
     public CheckTimings(JavaPlugin plugin) {
         this.plugin = plugin;
         this.aiConnect = new AIConnect(plugin);
         this.PREFIX = aiConnect.PREFIX_NEW();
         Bukkit.getPluginManager().registerEvents(this, plugin);
+        this.isEnabled = plugin.getConfig().getBoolean("general.ai_check_timings.enabled");
+        this.Type = plugin.getConfig().getString("general.ai_check_timings.type");
+        this.TPS_CONFIG = plugin.getConfig().getDouble("general.ai_check_timings.tps_lower_then");
+
     }
     public void monitorTPSAndAnalyze() {
         new BukkitRunnable() {
             @Override
             public void run() {
                 double tps = getTPS();
-                if (tps <= 19.5) {
-                    sendMessageToConsoleAndPlayers("TPS spadły poniżej 19.5. Rozpoczynam analizę timingów...");
-                    if (isPurpurServer()) {
-                        startSparkAnalysis();
-                    } else {
-                        startTimingsAnalysis();
+                if (isEnabled) {
+                    if (tps <= TPS_CONFIG) {
+                        if (Type.equals("timings")) {
+                            startTimingsAnalysis();
+                        } else if (Type.equals("spark")) {
+                            startSparkAnalysis();
+                        } else {
+                            Bukkit.getLogger().info("[Jarvis] Wrong type in general.ai_check_timings.type avalibe types are 'timings' or 'spark'");
+                        }
                     }
                     this.cancel();
                 }

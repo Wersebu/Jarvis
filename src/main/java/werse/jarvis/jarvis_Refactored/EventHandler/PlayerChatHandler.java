@@ -5,6 +5,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChatEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import werse.jarvis.jarvis_Refactored.AICode.AIConnect;
+import werse.jarvis.jarvis_Refactored.ChatGames.FastTyping;
+import werse.jarvis.jarvis_Refactored.ChatGames.MathGames;
 
 public class PlayerChatHandler implements Listener {
 
@@ -16,7 +18,6 @@ public class PlayerChatHandler implements Listener {
         this.jarvisChatProcessor = new JarvisChatProcessor(plugin);
         this.aiConnect = new AIConnect(plugin);
         this.ai_ping = aiConnect.ai_ping();
-
     }
 
     @EventHandler
@@ -30,6 +31,8 @@ public class PlayerChatHandler implements Listener {
         if (event.getMessage().toLowerCase().contains(ai_ping)) {
             jarvisChatProcessor.pingJarvis(event);
         }
+        FastTyping.getInstance().checkTyping(event.getPlayer(), event.getMessage());
+        MathGames.getInstance().checkAnswer(event.getPlayer(), event.getMessage());
     }
 
 }

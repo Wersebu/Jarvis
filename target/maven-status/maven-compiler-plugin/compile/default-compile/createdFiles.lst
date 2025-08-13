@@ -36,6 +36,7 @@ werse\jarvis\jarvis_Refactored\AICode\CheckTimings$4.class
 werse\jarvis\jarvis_Refactored\AICode\CheckTimings$3$1.class
 werse\jarvis\jarvis_Refactored\PlaceholderAPI\PlaceholderGet.class
 werse\jarvis\jarvis_Refactored\ChatGames\FastTyping$1.class
+werse\jarvis\jarvis_Refactored\FakePlayer\FakePlayerManager.class
 werse\jarvis\jarvis_Refactored\AICode\AIHandleOffensiveMessage\AICheckIfMessageIsOffensive.class
 werse\jarvis\jarvis_Refactored\GoodnesRanking\GoodnesPoints.class
 werse\jarvis\jarvis_Refactored\AICode\AIConnect.class
@@ -52,7 +53,6 @@ werse\jarvis\jarvis_Refactored\FoldersData\SaveChat.class
 werse\jarvis\jarvis_Refactored\Commands\CommandsHandler.class
 werse\jarvis\jarvis_Refactored\Decorations\ServerStartAIWelcome.class
 werse\jarvis\jarvis_Refactored\AICode\CheckIsPlayerMuted.class
-werse\jarvis\jarvis_Refactored\EventHandler\Enum\AggressiveMob.class
 werse\jarvis\jarvis_Refactored\EventHandler\PlayerDeathHandler.class
 werse\jarvis\jarvis_Refactored\AICode\dto\MessagesListResponseDTO.class
 werse\jarvis\jarvis_Refactored\AICode\dto\MessageResponseDTO$Content$Text.class

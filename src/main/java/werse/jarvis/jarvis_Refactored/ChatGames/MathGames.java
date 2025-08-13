@@ -8,17 +8,23 @@ import werse.jarvis.jarvis_Refactored.AICode.AIConnect;
 import werse.jarvis.jarvis_Refactored.FoldersData.SaveChat;
 import werse.jarvis.jarvis_Refactored.Jarvis_Refactored;
 
+import java.util.List;
+
 public class MathGames {
     private static boolean gameRunning = false;
     private static int result;
     private final JavaPlugin plugin;
     private final AIConnect aiConnect;
     private final SaveChat saveChat;
+    private final List<String> rewards;
+    private static MathGames instance;
 
     public MathGames(JavaPlugin plugin) {
         this.plugin = plugin;
         this.aiConnect = new AIConnect(plugin);
         this.saveChat = new SaveChat(plugin);
+        this.rewards = plugin.getConfig().getStringList("general.chatgame.math.rewards");
+        instance = this;
     }
 
     public void startGame() {
@@ -55,9 +61,16 @@ public class MathGames {
             if (answer == result) {
                 gameRunning = false;
                 Bukkit.broadcastMessage(aiConnect.PREFIX_NEW() + player.getName() + " zwycięża!");
+                for (String s : rewards) {
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), s.replace("%player%", player.getName()));
+                }
                 saveChat.saveDaylyChat("[JarvisChatGames]: ", player.getName() + " zwycięża!");
             }
         } catch (NumberFormatException ignored) {
         }
+    }
+
+    public static MathGames getInstance() {
+        return instance;
     }
 }

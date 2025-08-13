@@ -10,6 +10,7 @@ import werse.jarvis.jarvis_Refactored.DeathEvents.FunnyDeathHandler;
 import werse.jarvis.jarvis_Refactored.Decorations.ConsoleColors;
 import werse.jarvis.jarvis_Refactored.Decorations.ServerStartAIWelcome;
 import werse.jarvis.jarvis_Refactored.EventHandler.*;
+import werse.jarvis.jarvis_Refactored.FakePlayer.FakePlayerManager;
 import werse.jarvis.jarvis_Refactored.PlaceholderAPI.RegisterPlaceholder;
 import werse.jarvis.jarvis_Refactored.ReportSystem.ReportSystem;
 
@@ -20,11 +21,18 @@ public final class Jarvis_Refactored extends JavaPlugin {
     private File deathMessagesFile;
     private FileConfiguration deathMessagesConfig;
     private FunnyDeathHandler funnyDeathHandler;
+    private FakePlayerManager fakePlayerManager;
 
     @Override
     public void onEnable() {
-        ConsoleColors.displayStartupMessage(this);
         saveDefaultConfig();
+        ConsoleColors.displayStartupMessage(this);
+
+        //fakePlayerManager = new FakePlayerManager(this);
+
+//        if (getConfig().getBoolean("general.TAB_FakePlayer.enabled")) {
+//            Bukkit.getScheduler().runTaskLater(this, () -> fakePlayerManager.spawnFakePlayer(), 40L);
+//        }
 
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") == null) {
             getLogger().warning("PlaceholderAPI nie jest zainstalowany!");
@@ -52,6 +60,9 @@ public final class Jarvis_Refactored extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (fakePlayerManager != null) {
+            fakePlayerManager.removeFakePlayer();
+        }
         // Plugin shutdown logic
     }
 

@@ -7,4 +7,4 @@ commands:
   jarvis:
     description: "Włącza lub wyłącza Jarvisa dla gracza."
     usage: "/jarvis"
-softdepend: [Vault, Essentials, PlaceholderAPI, WerseTokens, Vulcan, Essentials]
+softdepend: [Vault, Essentials, PlaceholderAPI, WerseTokens, Vulcan, Essentials, ProtocolLib, Spark]

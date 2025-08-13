@@ -5,13 +5,6 @@ import werse.jarvis.jarvis_Refactored.Decorations.ColorChat;
 
 public class AIConnect {
     private final JavaPlugin plugin;
-    private static final String OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
-//    private static String openai_assistant_id;
-//    private static String openai_assistants_url;
-//    private static String openai_threads_url;
-//    private static String PREFIX;
-//    private final String apiKey;
-
     private final String OPENAI_API_KEY_NEW;
     private final String openai_assistant_id_new;
     private final String openai_assistants_url_new;
@@ -29,12 +22,6 @@ public class AIConnect {
 
     public AIConnect(JavaPlugin plugin) {
         this.plugin = plugin;
-//        this.apiKey = plugin.getConfig().getString("OPENAI_API_KEY");
-//        this.PREFIX = plugin.getConfig().getString("PREFIX");
-//        this.openai_assistant_id = plugin.getConfig().getString("openai_assistant_id");
-//        this.openai_assistants_url = plugin.getConfig().getString("openai_assistants_url");
-//        this.openai_threads_url = plugin.getConfig().getString("openai_threads_url");
-
         this.OPENAI_API_KEY_NEW = plugin.getConfig().getString("ai_models.openAI.OPENAI_API_KEY");
         this.openai_assistant_id_new = plugin.getConfig().getString("ai_models.openAI.openai_assistant_id");
         this.openai_assistants_url_new = plugin.getConfig().getString("ai_models.openAI.openai_assistants_url");
@@ -50,31 +37,6 @@ public class AIConnect {
         this.ai_ping_enabled = plugin.getConfig().getBoolean("ai_chat.ai_ping.enabled");
         this.ai_ping = plugin.getConfig().getString("ai_chat.ai_ping.ping");
     }
-
-
-//    public String aiGetUrl() {
-//        return OPENAI_API_URL;
-//    }
-//
-//    public String aiGetAPIKey() {
-//        return apiKey;
-//    }
-//
-//    public String aiGetAssistantID() {
-//        return openai_assistant_id;
-//    }
-//
-//    public String aiGetAssistantURL() {
-//        return openai_assistants_url;
-//    }
-//
-//    public String aiGetThreadsURL() {
-//        return openai_threads_url;
-//    }
-
-//    public String aiGetPrefix() {
-//        return ColorChat.applyColors(PREFIX);
-//    }
 
     public String aiGetNewAPIKey() {
         return OPENAI_API_KEY_NEW;
