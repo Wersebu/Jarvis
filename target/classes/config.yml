@@ -86,12 +86,15 @@ general:
 #
 # This section is 90% useless until you will teach your AI about it
 # If TPS of your server will drop lower than you set in 'tps_lower_then'
-# Plugin will generate command timings start or spark start profile (depends on server type spark is built in for servers working on purpur)
+# Plugin will generate command timings start or spark start profile (depends on type avalible input "spark" or "timings")
 # After that he will wait 3 minutes to get some data while server is laging and will post command to generate report
 # After generating raport it will send it to AI to ask for advice why its laging and how to solve the problem
 # AI respond will only show for players having permission 'jarvis.op'
-  ai_check_timings: false
-  tps_lower_then: 19
+#
+  ai_check_timings:
+    enabled: false
+    type: "timings"
+    tps_lower_then: 19.5
   ai_auto_update_blacklistedwolds:
     enabled: true
     message_to_ai_on_check_is_message_contains_bad_words_expected_yes_no: "Check if this message is offence if yes just write answer one world YES if not write only NO"

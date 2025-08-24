@@ -13,8 +13,8 @@ import java.time.format.DateTimeFormatter;
 public class SaveChat {
 
     private final JavaPlugin plugin;
-    private static final String PATH_TO_DATA_FOLDER = "PlayersAIChats";
-    private static String pathToDataFolder = "ChatLogs";
+    private static final String PATH_TO_DATA_FOLDER_PlayersAIChats = "PlayersAIChats";
+    private static final String PATH_TO_DATA_FOLDER_ChatLogs = "ChatLogs";
 
     public SaveChat(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -29,10 +29,10 @@ public class SaveChat {
 
         // Formatowanie ścieżki do pliku
         String formattedDate = localDate.format(dateTimeFormatter);
-        pathToDataFile = pathToDataFolder + "/" + formattedDate + ".txt";
+        pathToDataFile = PATH_TO_DATA_FOLDER_ChatLogs + "/" + formattedDate + ".txt";
 
         // Tworzenie folderu, jeśli nie istnieje
-        File dataFolder = new File(plugin.getDataFolder(), pathToDataFolder);
+        File dataFolder = new File(plugin.getDataFolder(), PATH_TO_DATA_FOLDER_ChatLogs);
         if (!dataFolder.exists()) {
             dataFolder.mkdir();
         }
@@ -60,9 +60,11 @@ public class SaveChat {
             String formattedTime = localTime.format(localTimeFormat);
 
             // Tworzenie ścieżek do folderu i pliku
-            File dataFolder = new File(plugin.getDataFolder(), PATH_TO_DATA_FOLDER);
-            File dateFolder = new File(dataFolder, formattedDate); // Podfolder z datą
-            File dataFile = new File(dateFolder, userName + ".txt"); // Plik tekstowy dla użytkownika
+            File dataFolder = new File(plugin.getDataFolder(), PATH_TO_DATA_FOLDER_PlayersAIChats);
+            File userFolder = new File(dataFolder, userName);
+            File userFile = new File(formattedDate + ".txt");
+//            File dateFolder = new File(dataFolder, formattedDate); // Podfolder z datą
+//            File dataFile = new File(dateFolder, userName + ".txt"); // Plik tekstowy dla użytkownika
 
             // Tworzenie folderów, jeśli nie istnieją
             if (!dataFolder.exists() && !dataFolder.mkdir()) {
@@ -70,27 +72,27 @@ public class SaveChat {
                 return;
             }
 
-            if (!dateFolder.exists() && !dateFolder.mkdir()) {
-                plugin.getLogger().warning("Nie udało się utworzyć folderu: " + dateFolder.getAbsolutePath());
+            if (!userFolder.exists() && !userFolder.mkdir()) {
+                plugin.getLogger().warning("Nie udało się utworzyć folderu: " + userFolder.getAbsolutePath());
                 return;
             }
 
             if (AIRespond) {
                 // Tworzenie lub otwieranie pliku do zapisu
-                try (FileWriter fileWriter = new FileWriter(dataFile, true)) { // Dopisywanie do pliku
+                try (FileWriter fileWriter = new FileWriter(userFile, true)) { // Dopisywanie do pliku
                     // Zapisujemy wiadomość w formacie: [HH:mm:ss] userName: message
                     fileWriter.write("[" + formattedTime + "] " + "Jarvis" + ": " + message + "\n");
                 } catch (IOException e) {
-                    plugin.getLogger().severe("Błąd podczas zapisywania danych do pliku: " + dataFile.getAbsolutePath());
+                    plugin.getLogger().severe("Błąd podczas zapisywania danych do pliku: " + userFile.getAbsolutePath());
                     e.printStackTrace();
                 }
             } else {
                 // Tworzenie lub otwieranie pliku do zapisu
-                try (FileWriter fileWriter = new FileWriter(dataFile, true)) { // Dopisywanie do pliku
+                try (FileWriter fileWriter = new FileWriter(userFile, true)) { // Dopisywanie do pliku
                     // Zapisujemy wiadomość w formacie: [HH:mm:ss] userName: message
                     fileWriter.write("[" + formattedTime + "] " + userName + ": " + message + "\n");
                 } catch (IOException e) {
-                    plugin.getLogger().severe("Błąd podczas zapisywania danych do pliku: " + dataFile.getAbsolutePath());
+                    plugin.getLogger().severe("Błąd podczas zapisywania danych do pliku: " + userFile.getAbsolutePath());
                     e.printStackTrace();
                 }
             }
