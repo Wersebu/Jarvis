@@ -2,6 +2,7 @@ package werse.jarvis.jarvis_Refactored.Decorations;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
+import werse.jarvis.jarvis_Refactored.AICode.AIConnect;
 import werse.jarvis.jarvis_Refactored.AICode.AssistantSendMessage;
 import werse.jarvis.jarvis_Refactored.AICode.Thread.Thread;
 
@@ -13,10 +14,16 @@ public class ServerStartAIWelcome {
 
     private final AssistantSendMessage assistantSendMessage;
     private final Thread thread;
+    private final JavaPlugin plugin;
+    private final AIConnect aiConnect;
+    private final String prefix;
 
     public ServerStartAIWelcome(JavaPlugin plugin) {
         this.assistantSendMessage = new AssistantSendMessage(plugin);
         this.thread = new Thread(plugin);
+        this.plugin = plugin;
+        this.aiConnect = new AIConnect(plugin);
+        this.prefix = aiConnect.PREFIX_NEW();
     }
 
     public void aiWelcomeOnRestart() {
@@ -38,6 +45,8 @@ public class ServerStartAIWelcome {
 
         String aiWelcome = assistantSendMessage.sendMessageToAI(message, threadID, user);
 
-        Bukkit.getLogger().info(aiWelcome);
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            Bukkit.broadcastMessage(prefix + aiWelcome);
+        });
     }
 }

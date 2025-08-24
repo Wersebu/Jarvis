@@ -17,15 +17,14 @@ public class CheckTimings implements Listener {
     private final JavaPlugin plugin;
     private final AIConnect aiConnect;
     private final String PREFIX;
-    private boolean isEnabled;
-    private String Type;
-    private double TPS_CONFIG;
+    private final boolean isEnabled;
+    private final String Type;
+    private final double TPS_CONFIG;
 
     public CheckTimings(JavaPlugin plugin) {
         this.plugin = plugin;
         this.aiConnect = new AIConnect(plugin);
         this.PREFIX = aiConnect.PREFIX_NEW();
-        Bukkit.getPluginManager().registerEvents(this, plugin);
         this.isEnabled = plugin.getConfig().getBoolean("general.ai_check_timings.enabled");
         this.Type = plugin.getConfig().getString("general.ai_check_timings.type");
         this.TPS_CONFIG = plugin.getConfig().getDouble("general.ai_check_timings.tps_lower_then");
@@ -38,6 +37,7 @@ public class CheckTimings implements Listener {
                 double tps = getTPS();
                 if (isEnabled) {
                     if (tps <= TPS_CONFIG) {
+                        Bukkit.getLogger().info("Wartosc Type: " + Type);
                         if (Type.equals("timings")) {
                             startTimingsAnalysis();
                         } else if (Type.equals("spark")) {
@@ -274,10 +274,6 @@ public class CheckTimings implements Listener {
         return Bukkit.getServer().getTPS()[0];
     }
 
-    private boolean isPurpurServer() {
-        //return Bukkit.getVersion().toLowerCase().contains("purpur");
-        return Bukkit.getVersion().toLowerCase().contains("pro");
-    }
 
     private void sendMessageToConsoleAndPlayers(String message) {
         Bukkit.getLogger().info("[WerseJarvis]: " + message);

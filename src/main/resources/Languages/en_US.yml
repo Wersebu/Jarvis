@@ -1,0 +1,41 @@
+# Prefix can use HEX colors in format '&#XXXXXX'
+# Prefix will be displayed in every possible way starting from fastgames ending in logs
+PREFIX: "Jarvis: "
+ANTI_CRUZE_CHAT:
+  MESSAGE_TO_AI_ASK_IS_MESSAGE_IS_OFFENSE: "Check if this message is offence if yes just write answer one world YES if not write only NO"
+  LIST_OF_EXPECTED_ANSWERS: #Here we are putting only words that we want to start actions for adding to blacklist or mute players do not add here "NO" option
+    - "YES"
+    - "IS OFFENSE"
+  MESSAGE_TO_AI_ASK_FOR_OFFENSE_WORD: "This message contains offence word we want to block it answer only one wold and only the offence one it will be added to blacklisted worlds and players will not be able to use it anymore"
+  MESSAGE_TO_PLAYER_WHEN_MUTED_BY_USING_BLACKLISTED_WORDS: "You used blackilsted word %sus_word%. You have been muted!"
+  MESSAGE_TO_PLAYER_WHEN_MUTED_BY_AI_BY_USING_OFFENCE_WORDS_NO_FROM_BLACKLISTED_LIST: "You used offence word %sus_word%. You have been muted!"
+  MESSAGE_TO_PLAYER_WHEN_TRY_SPAM_SAME_MESSAGE: "Plis don't spam on the server!"
+PING:
+  MESSAGE_TO_AI_WHEN_PINGED_IN_GLOBAL_CHAT: "Player %player% pinged you! Plis find last unsolved question in last messages. Last 100 messages: %chat_messages%"
+GAMES:
+  FAST_TYPING:
+    GAME_AVAILABLE_CHARACTERS: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    GAME_STARTS: "Write this code as fast as you can to get reward! %code%"
+    GAME_ENDS_NONE_WIN: "No one write code in time before time ends."
+    GAME_ENDS_PLAYER_WIN: "Game has been ended! Our Champion is %player% congrats!"
+  MATH:
+    GAME_STARTS: "Whats the result of %math_game%"
+    GAME_ENDS_NONE_WIN: "No one write correct answer before time ends."
+    GAME_ENDS_PLAYER_WIN: "Game has been ended! Our Champion is %player% congrats!"
+DEATH_MESSAGES:
+  MESSAGE_T0_AI_ON_PLAYER_DEATH: "Write funny comment about player death. Player Death information's: Victim - %player%, Reason - %reason%, Killer - %killer%, World - %world%, Biome - %biome%, Main Hand Item - %main_item%, Second Hand Item - %second_item%"
+SERVER_RESTART:
+  MESSAGE_TO_AI_ON_SERVER_RESTART: "Server is now after restart say hello to players online keep in mind to write ass first person"
+DISCORD:
+  WEBHOOK_UPDATED_BLACKLISTED_WORDS:
+    TITLE: "Blacklisted words baza update!"
+    MESSAGE: "Date: %date%\nTime: %time%\nAdded word: %word%"
+  WEBHOOK_REPORTED_USER:
+    TITLE: "New Player Report!"
+    MESSAGE: "Date: %date%\nTime: %time%\nReport from: %from_player%\nReport for: %for_player%\nReason: %reason%\nTotal reports for target: %total_reports%",
+  WEBHOOK_AI_MUTE_USER:
+    TITLE: "Muted player!"
+    MESSAGE: "Date: %date%\nTime: %time%\nMuted Player: %player%\nPlayer message: %message%"
+PLAYER_AI_CHAT:
+  PLAYER_INFO_TEXT: "Date and time: %date_time%\nPlayer Level: %player_lv%\nPlayer balance: %valut_balance%\nActive Effects: %active_effects%\nFirst Join Date: %first_join_date%\nPlayer inventory: %eq%"
+  MESSAGE_TO_AI_ON_EVERY_TIME_PLAYER_SENDS_MESSAGE_TO_AI: "Here are all informations about player you currently talking\n%PLAYER_INFO_TEXT%\nPlayer %player% asked question: %question%"
